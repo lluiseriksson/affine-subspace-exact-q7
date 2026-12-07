@@ -1,0 +1,581 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Sub-Unit Translation Spectral Gaps via 2D Column-Profile Cauchy-Schwarz, Additive-Energy and 3-Bucket Coset Stability Beyond 1/4, Exact Determination for All Prime Powers q >= 7 (Leaving Only {3, 4, 5} Open), and Sharpened Zero-Exception Universal Theta(q(-2)) Breaking Across All q >= 3, d >= 2},
+  pdfauthor={Lluis Eriksson},
+  pdfsubject={Combinatorics}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Aff}{\mathrm{Aff}}
+\newcommand{\AG}{\mathrm{AG}}
+\newcommand{\PG}{\mathrm{PG}}
+
+\title{\textbf{Sub-Unit Translation Spectral Gaps via $2$D Column-Profile Cauchy--Schwarz, Additive-Energy and $3$-Bucket Coset Stability Beyond $\frac{1}{4}$, Exact Determination $\lambda^*_q(d, 1) = c_q(d, 0)$ for All Prime Powers $q \ge 7$ (Leaving Only $\{3, 4, 5\}$ Open), and Sharpened Zero-Exception Universal $\frac{1}{9 q^2}$ Breaking Across All $q \ge 3, d \ge 2$}}
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a prime power $q = p^e \ge 3$ and integers $n \ge d \ge 1$, let $\lambda^*_q(n, d, 1, A)$ be the fraction of $d$-dimensional affine subspaces ($d$-flats) $F \subseteq \F_q^n$ with $|F \cap A| = 1$, with asymptotic maximum $\lambda^*_q(d, 1) := \lim_{n \to \infty} \max_{A \subseteq \F_q^n} \lambda^*_q(n, d, 1, A)$. Codimension-$d$ affine subspaces attain $c_q(d, 0) := \prod_{i=1}^d (1 - q^{-i})$. Prior cyclic dilation-chain $\frac{2}{9}$-closure rigidity, integer $d$-flat moment and projected Jamison--Brouwer--Schrijver~\cite{Jamison1977,BrouwerSchrijver1978} cliffs, and Paley--Zygmund~\cite{PaleyZygmund1932} (PZ) weighted concave duality~\cite{ErikssonQ8_2026} settled $\lambda^*_q(d, 1) = c_q(d, 0)$ for all prime powers $q \ge 8$, leaving four open prime powers $\{3, 4, 5, 7\}$. Every prior stability engine faced two fundamental barriers: the dilation-closure ceiling $\eta_0 < \frac{2}{9} \approx 0.2222$ and the generic factor-$1$ spectral wall $\eta_0 < \frac{1}{4}$, where $1 - 4\eta_0$ vanishes. In this paper we break \emph{both} barriers simultaneously on prime fields $p \in \{5, 7\}$, settle $q = 7$ across all $d \ge 2$---leaving only \emph{three} open prime powers $\{3, 4, 5\}$ in all of mathematics---and sharpen universal $\Theta(q^{-2})$ breaking across every remaining prime power:
+\begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Sub-unit translation spectral gap via $2$D column-profile Cauchy--Schwarz and pairwise-intersection floor (breaking the $\frac{1}{4}$ spectral wall):} For prime $p \in \{5, 7\}$, any nonempty $A \subseteq \F_p^n$, and any $v \in \F_p^n \setminus \{0\}$, decomposing $\F_p^n$ into vertical $v$-lines and $2$-planes containing direction $v$---and exploiting the prime-$p$ single-$p$-cycle constraint $\max(0, 2 a_i - p) \le g_i \le a_i - 1$ on partial columns together with an exact $2$D Cauchy--Schwarz and pairwise-intersection column floor on full non-vertical lines---yields the \emph{sub-unit} spectral gap
+  \[
+    p_{\mathrm{tr}}(v)\bigl(1 - p_{\mathrm{tr}}(v)\bigr) \le C_p \cdot \frac{|B|}{|A|^2},
+    \qquad
+    C_7 = \frac{3}{5} = 0.600,
+    \quad
+    C_5 = \frac{2}{3} \approx 0.667,
+  \]
+  exhaustively certified over all $3{,}432$ column profiles of $\F_7^2$ and all $252$ profiles of $\F_5^2$. Thus the large-translation set $W := \{v \in \F_p^n : p_{\mathrm{tr}}(v) \ge r_+(C_p \eta_0)\}$ forms an exact $\F_p$-vector subspace all the way up to $\eta_0 < \frac{10}{27} \approx 0.3704$ ($p = 7$) and $\eta_0 < \frac{1}{3} \approx 0.3333$ ($p = 5$).
+  \item \emph{Global finite-$n$ stability beyond $\frac{1}{4}$ via $2$-line midpoint additive energy and $3$-bucket coset balance (zero $p^{-n}$ error):} Combining Cauchy--Schwarz additive energy on the $|A|$ midpoints $2 \cdot A$ ($|W|/|A| \ge \sum w_i^2 \ge \sigma_0$), exact zero-error finite-$n$ wrong-codimension elimination for $\mathrm{codim}(W) \neq d$, and a $3$-bucket coset balance bound yielding $\frac{2 p}{p - 1} s^2 - 2 s + \eta_0 \ge 0$ lifts global finite-$n$ stability past $\frac{1}{4}$ to $\eta_0 = \frac{3}{10} = 0.300$ for $p = 7$ and $\eta_0 = \frac{7}{25} = 0.280$ for $p = 5$ across all $d \ge 1$.
+  \item \emph{Exact determination $\lambda^*_q(d, 1) = c_q(d, 0)$ for all prime powers $q \ge 7$ (only $\{3, 4, 5\}$ open):} Single-piece PZ-weighted concave quadratic duals at $\eta_0 = \frac{3}{10}$ settle $q = 7$ for both $d = 2$ ($1.090\times$ margin) and all $d \ge 3$ ($1.110\times$ margin), settling $45$ of the $48$ prime powers in $[3, 151]$ and \emph{all} prime powers $q \ge 7$ ($45{,}700\times$ below $320{,}000$), leaving only $\{3, 4, 5\}$ open in all of mathematics.
+  \item \emph{Frontier surge on $q = 5$ ($+40\%$) and upgraded zero-exception universal breaking across all $q \ge 3, d \ge 2$:} At $\eta_0 = \frac{7}{25}$, single-piece duals surge $q = 5$ from $\frac{1}{4 q^2}$ to $\frac{7}{20 q^2}$ ($d = 2$, $+40\%$) and from $\frac{3}{10 q^2}$ to $\frac{5}{12 q^2}$ (all $d \ge 3$, $+39\%$); a $2$-piece dual lifts $(q, d) = (4, 2)$ from $\frac{1}{10 q^2}$ to $\frac{1}{9 q^2}$, upgrading the \emph{zero-exception} universal bound across \emph{all} prime powers $q \ge 3$ to $\frac{1}{9 q^2}$ for all $d \ge 2$ (from $\frac{1}{12 q^2}$) and $\frac{1}{6 q^2}$ for all $d \ge 3$.
+\end{enumerate}
+All $20$ core theorems---including exhaustive kernel verification of all $252$ profiles of $\F_5^2$, all $3{,}432$ profiles of $\F_7^2$, and all kernel-computed drop profiles (\texttt{0} hardcoded tables)---are verified in zero-dependency Lean~4.31.0 (\texttt{0 sorry}, \texttt{0 warnings}, \texttt{0 Classical.choice}), cross-checked by dual AST-audited zero-float stdlib Python verifiers.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+For a prime power $q = p^e \ge 3$ and integers $n \ge d \ge 1$, let $\Aff_q(n, d)$ denote the family of $d$-dimensional affine subspaces ($d$-flats) of $\F_q^n$. For $A \subseteq \F_q^n$, define
+\[
+  \lambda^*_q(n, d, 1, A) := \frac{\bigl|\{F \in \Aff_q(n, d) : |F \cap A| = 1\}\bigr|}{|\Aff_q(n, d)|},
+  \qquad
+  \lambda^*_q(d, 1) := \lim_{n \to \infty} \max_{A \subseteq \F_q^n} \lambda^*_q(n, d, 1, A).
+\]
+A codimension-$d$ affine subspace $V \subseteq \F_q^n$ achieves $\lambda^*_q(n, d, 1, V) = p_1(n, d)$, where
+\[
+  p_1(n, d) := \frac{c_q(d, 0)}{\prod_{j=0}^{d-1}(1 - q^{-(n - j)})} \longrightarrow c_q(d, 0) := \prod_{i=1}^d \bigl(1 - q^{-i}\bigr)
+  \qquad (n \to \infty).
+\]
+By the Bose--Burton theorem~\cite{BoseBurton1966}, $\lambda^*_q(d, 1) \le 1 - \frac{1}{q}$, whereas $c_q(2, 0) = 1 - \frac{1}{q} - \frac{q - 1}{q^3}$ and $c_q(\infty, 0) = 1 - \frac{1}{q} - \frac{1}{q^2} + O(q^{-5})$ lie $\Theta(q^{-2})$ below $1 - \frac{1}{q}$.
+
+A sequence of works~\cite{ErikssonExact2026,ErikssonSharp2026,ErikssonClosure2026,ErikssonConic2026,ErikssonFactor1_2026,ErikssonQ13_2026,ErikssonQ9_2026,ErikssonQ8_2026} successively reduced the exactness threshold $\lambda^*_q(d, 1) = c_q(d, 0)$ from $q \ge 320{,}000$~\cite{ErikssonExact2026} to $q \ge 157$~\cite{ErikssonClosure2026} (leaving the $48$ prime powers in $[3, 151]$), and then down to $q \ge 37, 17, 13, 9$, and $8$, settling $44$ of those $48$ prime powers and leaving only four prime powers $\{3, 4, 5, 7\}$ open. At $q = 7$, however, the cyclic dilation-chain stability engine of~\cite{ErikssonQ8_2026} reached a hard structural ceiling:
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2em,itemsep=1pt]
+  \item the $2$-term Hamming triangle inequality $2 r_-(\eta_0) < r_+(\eta_0)$ requires $\eta_0 < \frac{2}{9} = 0.2222\ldots$;
+  \item even more fundamentally, the factor-$1$ spectral gap $\delta(1 - \delta) \le \eta_0$~\cite[Theorem~1]{ErikssonFactor1_2026} loses its spectral gap altogether at $\eta_0 = \frac{1}{4} = 0.2500$, where $r_-(\frac{1}{4}) = r_+(\frac{1}{4}) = \frac{1}{2}$.
+\end{enumerate}
+Under $\eta_0 \le \frac{222}{1000}$, the Paley--Zygmund (PZ) weighted dual at $q = 7$ reached only $0.862\times$ of the exact gap for $d = 2$ and $0.793\times$ for $d \ge 3$---proving that settling $q = 7$ genuinely required \emph{breaking past $\eta_0 = \frac{1}{4}$}.
+
+In this work we break both $\frac{2}{9}$ and $\frac{1}{4}$ via two completely elementary mechanisms on prime fields $\F_p^n$ ($p \in \{5, 7\}$). First, instead of the generic $1$-dimensional factor-$1$ inequality $p_{\mathrm{tr}}(v)(1 - p_{\mathrm{tr}}(v)) \le |B|/|A|^2$, we fiber $\F_p^n$ into $2$-planes containing direction $v$: because $+v$ acts as a \emph{single $p$-cycle} on every vertical line of $\F_p^2$, partial columns satisfy $\max(0, 2 a_i - p) \le g_i \le a_i - 1$, and bounding full non-vertical lines via $2$D Cauchy--Schwarz plus a pairwise-intersection column floor yields a \emph{sub-unit} spectral constant $C_7 = \frac{3}{5}$ and $C_5 = \frac{2}{3}$. Second, because the resulting large-translation set $W := \{v : p_{\mathrm{tr}}(v) \ge r_+(C_p \eta_0)\}$ is automatically an exact $\F_p$-vector subspace (every additive subgroup of $\F_p^n$ is a vector subspace when $p$ is prime!), we replace dilation cores entirely with a $2$-line midpoint additive-energy lower bound on $|W|/|A|$ and a $3$-bucket coset balance quadratic. Together these lift global finite-$n$ stability to $\eta_0 = \frac{3}{10}$ ($p = 7$) and $\eta_0 = \frac{7}{25}$ ($p = 5$), immediately settling $q = 7$ across \emph{all} $d \ge 2$ in a single dual piece, surging $q = 5$ by $+40\%$, and upgrading the zero-exception universal bound across \emph{all} $q \ge 3, d \ge 2$ to $\frac{1}{9 q^2}$.
+
+\subsection{Statements of the Main Theorems}
+
+Throughout, for nonempty $A \subseteq \F_q^n$ of density $\alpha := |A|/q^n$, define the set of ordered non-full pairs
+\[
+  B := \bigl\{(x, y) \in A^2 : x \neq y,\ \ell(x, y) \not\subseteq A\bigr\},
+  \qquad
+  \ell(x, y) := \{(1 - t) x + t y : t \in \F_q\},
+\]
+and the unordered bad-pair set $B_{\mathrm{unord}} := \{\{x, y\} \subseteq A : x \neq y,\ \ell(x, y) \not\subseteq A\}$, so $|B| = 2 |B_{\mathrm{unord}}|$. For any vector $v \in \F_q^n$, define the translation overlap
+\[
+  p_{\mathrm{tr}}(v) := \frac{|A \cap (A - v)|}{|A|} = \frac{|G(v)|}{|A|},
+  \qquad
+  G(v) := \{x \in A : x + v \in A\},
+  \quad
+  H(v) := A \setminus G(v).
+\]
+Recall~\cite[Lemma~1(i)]{ErikssonClosure2026} that $\mu_{\mathrm{line}}(A) \ge (1 - \eta_0)\alpha^2$ implies $|B| \le \eta_0 |A|^2$ with zero $q^{-n}$ error. For $0 < \tilde{\eta} < \frac{1}{4}$, set $r_\pm(\tilde{\eta}) := \frac{1 \pm \sqrt{1 - 4\tilde{\eta}}}{2}$.
+
+\begin{theorem}[Sub-Unit Translation Spectral Gap \& Global Finite-$n$ Stability Beyond $\frac{1}{4}$]
+\label{thm:spectral_and_stab}
+Let $p \in \{5, 7\}$ be prime, let $n \ge 1$, and let $A \subseteq \F_p^n$ be nonempty.
+\begin{enumerate}[label=\textnormal{(\Alph*)},leftmargin=2.1em,itemsep=2pt]
+  \item \emph{(Sub-unit translation spectral gap)} For every $v \in \F_p^n \setminus \{0\}$,
+  \begin{equation}
+  \label{eq:subunit_gap}
+    p_{\mathrm{tr}}(v)\bigl(1 - p_{\mathrm{tr}}(v)\bigr) \le C_p \cdot \frac{|B|}{|A|^2},
+    \qquad
+    C_7 := \frac{3}{5},
+    \quad
+    C_5 := \frac{2}{3}.
+  \end{equation}
+  Consequently, whenever $|B| \le \eta_0 |A|^2$ with $\tilde{\eta} := C_p \eta_0 < \frac{2}{9}$ (i.e., $\eta_0 < \frac{10}{27}$ for $p = 7$ and $\eta_0 < \frac{1}{3}$ for $p = 5$), the set $W := \{v \in \F_p^n : p_{\mathrm{tr}}(v) \ge r_+(\tilde{\eta})\}$ is an exact $\F_p$-vector subspace of $\F_p^n$.
+  \item \emph{(Global finite-$n$ stability beyond $\frac{1}{4}$ with zero $p^{-n}$ error)} Set $\eta_0 = \frac{3}{10}$ for $p = 7$ and $\eta_0 = \frac{7}{25}$ for $p = 5$. For every $n \ge d \ge 1$ and every nonempty $A \subseteq \F_p^n$ with $\lambda^*_p(n, d, 1, A) \ge p_1(n, d)$ and $\mu_{\mathrm{line}}(A) \ge (1 - \eta_0)\alpha^2$:
+  \begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=1.8em,itemsep=1pt]
+    \item $\mathrm{codim}(W) = d$;
+    \item the dominant coset $V = x_1 + W$ satisfies $\Delta_1(A, V) := |A \triangle V|/|V| < \frac{3}{2}(2 c_p(\infty, 0) - 1)$ (specifically $< \frac{3413}{8000}$ vs.\ $\frac{99}{98}$ for $p = 7$, and $< \frac{3823}{9000}$ vs.\ $\frac{7809}{10000}$ for $p = 5$);
+    \item hence $\lambda^*_p(n, d, 1, A) = p_1(n, d)$ and $A$ is a codimension-$d$ affine subspace of $\F_p^n$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact Determination for All Prime Powers $q \ge 7$ --- Leaving Only $\{3, 4, 5\}$ Open]
+\label{thm:q7_exact}
+For $q = 7$ and \emph{every} integer $d \ge 2$,
+\[
+  \lambda^*_7(d, 1) = c_7(d, 0) = \prod_{i=1}^d \bigl(1 - 7^{-i}\bigr).
+\]
+In particular, combined with~\cite{ErikssonQ8_2026} ($q \ge 8$), exact determination $\lambda^*_q(d, 1) = c_q(d, 0)$ holds for \emph{every prime power $q \ge 7$} and every $d \ge 2$---settling $45$ of the $48$ prime powers in $[3, 151]$ and leaving only \emph{three} prime powers open in all of mathematics: $q \in \{3, 4, 5\}$.
+\end{theorem}
+
+\begin{theorem}[Frontier Surge on $q = 5$ and Zero-Exception Universal $\frac{1}{9 q^2}$ / $\frac{1}{6 q^2}$ Breaking]
+\label{thm:universal_breaking}
+The following explicit $\Theta(q^{-2})$ upper bounds hold unconditionally:
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2em,itemsep=1pt]
+  \item \emph{(Zero-exception universal bound across all $q \ge 3$ and all $d \ge 2$):} For \emph{every} prime power $q \ge 3$ and \emph{every} $d \ge 2$,
+  \[
+    \lambda^*_q(d, 1) \le 1 - \frac{1}{q} - \frac{1}{9 q^2}
+    \qquad
+    \text{and, for all } d \ge 3,
+    \qquad
+    \lambda^*_q(d, 1) \le 1 - \frac{1}{q} - \frac{1}{6 q^2}.
+  \]
+  \item \emph{(Sharpened $(q, d) = (4, 2)$ and $q = 5$ frontier surge):}
+  \begin{align*}
+    \lambda^*_4(2, 1) &\le \frac{3}{4} - \frac{1}{9 \cdot 4^2} = \frac{107}{144}, &
+    \sup_{d \ge 3} \lambda^*_4(d, 1) &\le \frac{3}{4} - \frac{2}{11 \cdot 4^2} = \frac{65}{88}, \\
+    \lambda^*_5(2, 1) &\le \frac{4}{5} - \frac{7}{20 \cdot 5^2} = \frac{393}{500}, &
+    \sup_{d \ge 3} \lambda^*_5(d, 1) &\le \frac{4}{5} - \frac{5}{12 \cdot 5^2} = \frac{47}{60}.
+  \end{align*}
+  In particular, for \emph{every} prime power $q \ge 5$, $\lambda^*_q(d, 1) \le 1 - \frac{1}{q} - \frac{7}{20 q^2}$ for all $d \ge 2$ and $\lambda^*_q(d, 1) \le 1 - \frac{1}{q} - \frac{5}{12 q^2}$ for all $d \ge 3$.
+\end{enumerate}
+\end{theorem}
+
+% ============================================================================
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:spectral_and_stab}(A)}{1(A)}: Sub-Unit Translation Spectral Gap}
+\label{sec:spectral_gap}
+
+Fix a prime $p \in \{5, 7\}$, a nonempty set $A \subseteq \F_p^n$, and a nonzero vector $v \in \F_p^n \setminus \{0\}$. Write $G := G(v)$, $H := H(v)$, so $|G| + |H| = |A|$ and $p_{\mathrm{tr}}(v)(1 - p_{\mathrm{tr}}(v)) = |G||H|/|A|^2$. Because $|B| = 2|B_{\mathrm{unord}}|$, proving~\eqref{eq:subunit_gap} with $C_p = \frac{1}{2\alpha_p}$ is equivalent to proving
+\begin{equation}
+\label{eq:unord_target}
+  |B_{\mathrm{unord}}| \ge \alpha_p \cdot |G| \cdot |H|,
+  \qquad
+  \alpha_5 := \frac{3}{4},
+  \quad
+  \alpha_7 := \frac{5}{6}.
+\end{equation}
+
+\subsection{Line-and-Plane Fiber Decomposition}
+
+Partition $\F_p^n$ into vertical $v$-lines $\mathcal{L}_v$ (cosets of $\F_p v$, each of size $p$), and let $\mathcal{P}_v$ be the family of all affine $2$-planes $\Pi \subseteq \F_p^n$ whose direction subspace contains $v$ (if $n = 1$, $\mathcal{P}_v = \emptyset$). For each $L \in \mathcal{L}_v$, set $a_L := |A \cap L|$, $g_L := |G \cap L|$, $h_L := |H \cap L| = a_L - g_L$, and let $B_{\mathrm{vert}}(L) := \binom{a_L}{2} \mathbf{1}_{a_L < p}$ be the number of unordered bad pairs of $A$ contained in $L$.
+
+For any two points $x \in L_1$, $y \in L_2$ on \emph{distinct} vertical $v$-lines $L_1 \neq L_2$, the vector $y - x \notin \F_p v$ spans a unique $2$-dimensional linear subspace with $v$, so $\{x, y\}$ lies in a \emph{unique} $2$-plane $\Pi = x + \mathrm{span}\{v, y - x\} \in \mathcal{P}_v$. Moreover, $\ell(x, y) \subseteq \Pi$, so $\{x, y\} \in B_{\mathrm{unord}}$ if and only if $\ell(x, y) \not\subseteq A \cap \Pi$. Letting $B_{\mathrm{cross}}(\Pi)$ count unordered bad pairs $\{x, y\} \subseteq A \cap \Pi$ lying in two distinct vertical $v$-lines of $\Pi$, and letting $GH_{\mathrm{cross}}(\Pi) := \sum_{\{L, L'\} \subset \Pi} (g_L h_{L'} + g_{L'} h_L)$ count cross $(G, H)$-pairs in $\Pi$, we obtain the exact partition identities
+\begin{equation}
+\label{eq:fiber_decomp}
+  |B_{\mathrm{unord}}| = \sum_{L \in \mathcal{L}_v} B_{\mathrm{vert}}(L) + \sum_{\Pi \in \mathcal{P}_v} B_{\mathrm{cross}}(\Pi),
+  \qquad
+  |G| \cdot |H| = \sum_{L \in \mathcal{L}_v} g_L h_L + \sum_{\Pi \in \mathcal{P}_v} GH_{\mathrm{cross}}(\Pi).
+\end{equation}
+
+\begin{lemma}[$1$D Vertical Line Bound and Prime $p$-Cycle Column Constraints]
+\label{lem:1d_vline}
+For every vertical $v$-line $L \in \mathcal{L}_v$:
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2em,itemsep=1pt]
+  \item $B_{\mathrm{vert}}(L) \ge g_L h_L \ge \alpha_p \, g_L h_L$.
+  \item Because $p$ is prime, $x \mapsto x + v$ acts as a single $p$-cycle on $L$. Hence if $a_L = p$, then $g_L = p$ and $h_L = 0$; if $a_L = 0$, then $g_L = h_L = 0$; and if $1 \le a_L \le p - 1$, then $1 \le h_L \le \min(a_L, p - a_L)$, equivalently
+  \begin{equation}
+  \label{eq:col_box}
+    \mathrm{lo}(a_L) := \max(0, 2 a_L - p) \le g_L \le a_L - 1 =: \mathrm{hi}(a_L).
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), if $a_L = p$ then $L \subseteq A$, so $h_L = 0$ and $B_{\mathrm{vert}}(L) = 0 = g_L h_L$. If $a_L < p$, then $2 B_{\mathrm{vert}}(L) = (g_L + h_L)(g_L + h_L - 1) = 2 g_L h_L + g_L(g_L - 1) + h_L(h_L - 1) \ge 2 g_L h_L$, and $\alpha_p \le 1$.
+
+For (ii), the translation $x \mapsto x + v$ partitions $L$ into a single cycle of length $p$ because $p$ is prime and $v \neq 0$. If $1 \le a_L \le p - 1$, then $A \cap L$ is a proper nonempty subset of this single $p$-cycle, so it cannot be invariant under $+v$; hence $h_L = |\{x \in A \cap L : x + v \notin A\}| \ge 1$, giving $g_L = a_L - h_L \le a_L - 1$. Simultaneously, the map $x \mapsto x + v$ injects $H \cap L$ into $L \setminus A$, which has size $p - a_L$, so $h_L \le p - a_L$ and hence $g_L = a_L - h_L \ge 2 a_L - p$.
+\end{proof}
+
+\begin{remark}[Why primality of $p$ is essential]
+In a non-prime field $\F_{p^e}$ ($e \ge 2$), the translation $+v$ has additive order $p < q$ and partitions each $v$-line into $p^{e-1}$ disjoint $p$-cycles. A partial column of size $a_L = p$ can therefore be a union of full $p$-cycles with $h_L = 0$, violating $g_L \le a_L - 1$. For prime $p \in \{5, 7\}$, the single-$p$-cycle constraint~\eqref{eq:col_box} holds unconditionally.
+\end{remark}
+
+\subsection{2D Column-Profile Cauchy--Schwarz and Pairwise-Intersection Floor}
+
+Fix any $2$-plane $\Pi \in \mathcal{P}_v$ and identify $\Pi \cong \F_p^2$ with vertical direction $v = (0, 1)$. Let $a_0 \le a_1 \le \cdots \le a_{p-1}$ be the sorted sizes of $A \cap \Pi$ in the $p$ vertical columns (relabeling columns permutes the $p$ coordinates without changing $B_{\mathrm{cross}}(\Pi)$ or $GH_{\mathrm{cross}}(\Pi)$). Put $S_1 := \sum_{i=0}^{p-1} a_i = |A \cap \Pi|$, $S_2 := \sum_{i=0}^{p-1} a_i^2$, and $m := p^2 - S_1 = |\Pi \setminus A|$. If $S_1 \le 1$ or $S_1 = p^2$, then $GH_{\mathrm{cross}}(\Pi) = 0 \le B_{\mathrm{cross}}(\Pi)$. Assume henceforth $2 \le S_1 \le p^2 - 1$, so $m \ge 1$.
+
+Let $F$ be the number of \emph{full non-vertical lines} $L \subseteq A \cap \Pi$. Each full non-vertical line contains exactly one point in every column and therefore accounts for $\binom{p}{2}$ unordered cross pairs of $A \cap \Pi$; distinct non-vertical lines share at most one point, so their cross pairs are disjoint. Hence
+\begin{equation}
+\label{eq:bcross_exact}
+  B_{\mathrm{cross}}(\Pi) = \frac{S_1^2 - S_2}{2} - \frac{p(p - 1)}{2} F.
+\end{equation}
+
+\begin{lemma}[Exact $2$D Upper Bound $F_{\max}(\mathbf{a})$ on Full Non-Vertical Lines]
+\label{lem:fmax}
+If $a_0 = 0$, then $F = 0$. If $a_0 \ge 1$, then $F \le F_{\max}(\mathbf{a})$, where:
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2em,itemsep=1pt]
+  \item $F \le a_0 a_1$ and $F \le F_{\mathrm{cs}}(\mathbf{a}) := \left\lfloor \dfrac{p^2(p S_1 - S_2)}{m^2 + p S_1 - S_2} \right\rfloor$, so $F \le F_{\mathrm{hi}}(\mathbf{a}) := \min\bigl(F_{\mathrm{cs}}(\mathbf{a}),\, a_0 a_1\bigr)$;
+  \item defining $\mathrm{minPairs}(F, a) := r \binom{q_{\mathrm{div}} + 1}{2} + (a - r) \binom{q_{\mathrm{div}}}{2}$ where $F = q_{\mathrm{div}} a + r$ ($0 \le r < a$), we have $\sum_{i=0}^{p-1} \mathrm{minPairs}(F, a_i) \le \binom{F}{2}$, and hence
+  \begin{equation}
+  \label{eq:fmax_def}
+    F \le F_{\max}(\mathbf{a}) := \max\left\{F' \in \{0, 1, \dots, F_{\mathrm{hi}}(\mathbf{a})\} : \sum_{i=0}^{p-1} \mathrm{minPairs}(F', a_i) \le \binom{F'}{2}\right\}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Every full non-vertical line meets column $0$ and column $1$ in a unique pair of points in $A$, which uniquely determines the line; hence $F = 0$ if $a_0 = 0$, and $F \le a_0 a_1$ otherwise.
+
+For $F_{\mathrm{cs}}$, let $T := \Pi \setminus A$ ($|T| = m \ge 1$) with column counts $t_i := p - a_i$. Enumerate all $p^2$ non-vertical lines $L_1, \dots, L_{p^2}$ of $\F_p^2$ and set $u_\ell := |L_\ell \cap T|$. Each point of $T$ lies on $p$ non-vertical lines, and each ordered pair of points of $T$ in distinct columns lies on a unique non-vertical line (while distinct points in the same column lie on $0$ non-vertical lines). Thus
+\[
+  \sum_{\ell=1}^{p^2} u_\ell = p m,
+  \qquad
+  \sum_{\ell=1}^{p^2} u_\ell^2 = p m + m^2 - \sum_{i=0}^{p-1} t_i^2 = m^2 + p S_1 - S_2,
+\]
+using the identity $p(p^2 - S_1) - \sum (p - a_i)^2 = p(p^2 - S_1) - (p^3 - 2 p S_1 + S_2) = p S_1 - S_2 \ge 0$. Exactly $p^2 - F$ non-vertical lines satisfy $u_\ell \ge 1$; Cauchy--Schwarz over those $p^2 - F$ lines gives
+\[
+  (p^2 - F)\bigl(m^2 + p S_1 - S_2\bigr) \ge (p m)^2
+  \iff
+  F \bigl(m^2 + p S_1 - S_2\bigr) \le p^2(p S_1 - S_2),
+\]
+yielding $F \le F_{\mathrm{cs}}(\mathbf{a})$ since $m^2 + p S_1 - S_2 \ge m^2 \ge 1$.
+
+For (ii), let $\mathcal{F}$ be the set of $F$ full non-vertical lines, and for each point $z \in A_i$ in column $i$, let $d(z)$ count lines of $\mathcal{F}$ through $z$. Since $\sum_{z \in A_i} d(z) = F$, discrete convexity of $x \mapsto \binom{x}{2}$ on $\Z_{\ge 0}$ (replacing $(d_1, d_2)$ with $d_1 \ge d_2 + 2$ by $(d_1 - 1, d_2 + 1)$ reduces $\binom{d_1}{2} + \binom{d_2}{2}$ by $d_1 - d_2 - 1 \ge 1$) implies $\sum_{z \in A_i} \binom{d(z)}{2} \ge \mathrm{minPairs}(F, a_i)$. Summing over all $p$ columns and observing that any two distinct lines $L, L' \in \mathcal{F}$ meet in at most one point of $\Pi$, we obtain
+\[
+  \sum_{i=0}^{p-1} \mathrm{minPairs}(F, a_i)
+  \le \sum_{i=0}^{p-1} \sum_{z \in A_i} \binom{d(z)}{2}
+  = \sum_{\{L, L'\} \subseteq \mathcal{F}} |L \cap L'|
+  \le \binom{F}{2}.
+\]
+Because the true count $F$ belongs to the finite set in~\eqref{eq:fmax_def}, we have $F \le F_{\max}(\mathbf{a})$ with no monotonicity assumption required.
+\end{proof}
+
+\begin{lemma}[Multilinearity Vertex Reduction and Exhaustive $2$D Certification]
+\label{lem:2d_cert}
+For any fixed sorted column profile $\mathbf{a} = (a_0, \dots, a_{p-1}) \in \{0, \dots, p\}^p$,
+\[
+  GH_{\mathrm{cross}}(\mathbf{a}, \mathbf{g}) := \Bigl(\sum_{i=0}^{p-1} g_i\Bigr)\Bigl(\sum_{i=0}^{p-1} (a_i - g_i)\Bigr) - \sum_{i=0}^{p-1} g_i(a_i - g_i)
+\]
+is affine-linear in each $g_i$ individually, so its maximum over the box $\prod_{i=0}^{p-1}[\mathrm{lo}(a_i), \mathrm{hi}(a_i)]$ is attained at a corner $\mathbf{g} \in \prod_{i=0}^{p-1}\{\mathrm{lo}(a_i), \mathrm{hi}(a_i)\}$. Exhaustive exact integer verification over all $\binom{2 p - 1}{p}$ sorted profiles certifies:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item for $p = 5$ (all $252$ profiles): $4\, B_{\mathrm{cross}}^{\mathrm{lb}}(\mathbf{a}) \ge 3\, \max_{\mathbf{g}} GH_{\mathrm{cross}}(\mathbf{a}, \mathbf{g})$ (with $2$ tight profiles), so $\alpha_5 = \frac{3}{4}$ and $C_5 = \frac{2}{3}$;
+  \item for $p = 7$ (all $3{,}432$ profiles): $6\, B_{\mathrm{cross}}^{\mathrm{lb}}(\mathbf{a}) \ge 5\, \max_{\mathbf{g}} GH_{\mathrm{cross}}(\mathbf{a}, \mathbf{g})$ (with $1$ tight profile), so $\alpha_7 = \frac{5}{6}$ and $C_7 = \frac{3}{5}$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Expanding $GH_{\mathrm{cross}}(\mathbf{a}, \mathbf{g}) = \sum_{i < j} (g_i(a_j - g_j) + g_j(a_i - g_i))$ shows that the coefficient of $g_i^2$ is identically $0$: fixing all $g_k$ ($k \neq i$), $GH_{\mathrm{cross}} = \text{const} + g_i \cdot \sum_{j \neq i}(a_j - 2 g_j)$. Moving each $g_i$ sequentially to $\mathrm{hi}(a_i)$ if $\sum_{j \neq i}(a_j - 2 g_j) \ge 0$ and to $\mathrm{lo}(a_i)$ otherwise never decreases $GH_{\mathrm{cross}}$, proving the vertex reduction. Exhaustive evaluation of the exact integer inequality over all $252$ profiles for $p = 5$ and all $3{,}432$ profiles for $p = 7$ is carried out directly inside the Lean~4 kernel (\texttt{thm1a\_\allowbreak p5\_\allowbreak exhaustive\_\allowbreak 252\_\allowbreak profiles\_\allowbreak verified} and \texttt{thm1a\_\allowbreak p7\_\allowbreak exhaustive\_\allowbreak 3432\_\allowbreak profiles\_\allowbreak verified}) and independently cross-checked in \texttt{verify\_\allowbreak zero\_\allowbreak float.py}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spectral_and_stab}(A)]
+Combining~\eqref{eq:fiber_decomp}, Lemma~\ref{lem:1d_vline}, Lemma~\ref{lem:fmax}, and Lemma~\ref{lem:2d_cert} proves~\eqref{eq:unord_target} and hence~\eqref{eq:subunit_gap}. Now suppose $|B| \le \eta_0 |A|^2$ with $\tilde{\eta} := C_p \eta_0 < \frac{2}{9}$, so $2 r_-(\tilde{\eta}) < r_+(\tilde{\eta})$. By~\eqref{eq:subunit_gap}, every $v \in \F_p^n$ satisfies $p_{\mathrm{tr}}(v) \ge r_+(\tilde{\eta})$ or $p_{\mathrm{tr}}(v) \le r_-(\tilde{\eta})$. Clearly $0 \in W$ ($p_{\mathrm{tr}}(0) = 1$) and $W = -W$ ($p_{\mathrm{tr}}(-v) = p_{\mathrm{tr}}(v)$). For any $u, w \in W$, the set-difference triangle inequality gives
+\begin{align*}
+  1 - p_{\mathrm{tr}}(u + w)
+  &= \frac{|A \setminus (A - u - w)|}{|A|}
+  \le \frac{|A \setminus (A - u)| + |(A - u) \setminus (A - u - w)|}{|A|} \\
+  &= \bigl(1 - p_{\mathrm{tr}}(u)\bigr) + \bigl(1 - p_{\mathrm{tr}}(w)\bigr)
+  \le 2 r_-(\tilde{\eta}) < r_+(\tilde{\eta}),
+\end{align*}
+so $p_{\mathrm{tr}}(u + w) > 1 - r_+(\tilde{\eta}) = r_-(\tilde{\eta})$, which forces $p_{\mathrm{tr}}(u + w) \ge r_+(\tilde{\eta})$, i.e., $u + w \in W$. Thus $W$ is an additive subgroup of $\F_p^n$. Because $p$ is prime, every additive subgroup of $\F_p^n$ is closed under scalar multiplication by $\F_p = \Z / p\Z$ and is therefore an exact $\F_p$-vector subspace of $\F_p^n$.
+\end{proof}
+
+% ============================================================================
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:spectral_and_stab}(B)}{1(B)}: Global Finite-\texorpdfstring{$n$}{n} Stability Beyond \texorpdfstring{$\frac{1}{4}$}{1/4}}
+\label{sec:stability}
+
+Fix $p \in \{5, 7\}$, $\eta_0 = \frac{3}{10}$ ($p = 7$) or $\eta_0 = \frac{7}{25}$ ($p = 5$), and let $A \subseteq \F_p^n$ be nonempty with $\lambda^*_p(n, d, 1, A) \ge p_1(n, d) > c_p(\infty, 0)$ and $\mu_{\mathrm{line}}(A) \ge (1 - \eta_0)\alpha^2$, hence $|B| \le \eta_0 |A|^2$. Set $\tilde{\eta} := C_p \eta_0$ ($\tilde{\eta} = \frac{9}{50}$ for $p = 7$, $\tilde{\eta} = \frac{14}{75}$ for $p = 5$) and let $W := \{v \in \F_p^n : p_{\mathrm{tr}}(v) \ge r_+(\tilde{\eta})\}$ be the exact $\F_p$-vector subspace from Theorem~\ref{thm:spectral_and_stab}(A). Using the exact rational discriminant lower bounds $D_7 := \frac{529}{1000}$ ($D_7^2 < \frac{7}{25} = 1 - 4\tilde{\eta}$) and $D_5 := \frac{503}{1000}$ ($D_5^2 < \frac{19}{75} = 1 - 4\tilde{\eta}$), we obtain rational bounds $r_+(\tilde{\eta}) > r_+^{\mathrm{lb}} := \frac{1 + D_p}{2}$ and $r_-(\tilde{\eta}) < r_-^{\mathrm{ub}} := \frac{1 - D_p}{2}$ with $2 r_-^{\mathrm{ub}} < r_+^{\mathrm{lb}}$.
+
+Partition $A = \bigsqcup_{i=1}^m A_i$ into its nonempty intersections with cosets $x_i + W$ of $W$, ordered so that $w_1 \ge w_2 \ge \cdots \ge w_m > 0$, where $w_i := |A_i|/|A|$ and $\rho_i := |A_i|/|W| \in (0, 1]$. Put $s := 1 - w_1 \in [0, 1)$ and $U := A \setminus A_1$ ($|U| = s |A|$).
+
+\begin{lemma}[Coset Density, Off-Coset Weight Cap, and $2$-Line Midpoint Additive Energy]
+\label{lem:facts_abc}
+Set $\mu_0 := r_-^{\mathrm{ub}} / r_+^{\mathrm{lb}}$ and $\sigma_0 := \dfrac{(1 - \eta_0)^2 - r_-^{\mathrm{ub}}}{1 - r_-^{\mathrm{ub}}}$. Then:
+\begin{enumerate}[label=\textnormal{(\Alph*)},leftmargin=2.1em,itemsep=1pt]
+  \item $\rho_1 \ge r_+(\tilde{\eta}) > r_+^{\mathrm{lb}}$;
+  \item $w_i \le \frac{r_-(\tilde{\eta})}{r_+(\tilde{\eta})} < \mu_0$ for every $i \ge 2$;
+  \item $\dfrac{|W|}{|A|} \ge \sum_{i=1}^m w_i^2 \ge \sigma_0 > 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Compute $S_W := \sum_{v \in W} p_{\mathrm{tr}}(v) = \frac{1}{|A|} \sum_{x, y \in A} \mathbf{1}_{y - x \in W} = \frac{1}{|A|} \sum_{i=1}^m |A_i|^2 = |A| \sum_{i=1}^m w_i^2 = |W| \sum_{i=1}^m w_i \rho_i$.
+
+\emph{Fact (A):} Since $p_{\mathrm{tr}}(v) \ge r_+(\tilde{\eta})$ for all $v \in W$ and $\rho_i \le \rho_1$, we have $|W| r_+(\tilde{\eta}) \le S_W = |W| \sum w_i \rho_i \le |W| \rho_1$, giving $\rho_1 \ge r_+(\tilde{\eta}) > r_+^{\mathrm{lb}}$.
+
+\emph{Fact (B):} For any $i \ge 2$, let $e := x_i - x_1 \notin W$. Then $e + W$ is disjoint from $W$, so $p_{\mathrm{tr}}(e + w) \le r_-(\tilde{\eta})$ for every $w \in W$. Summing over $w \in W$ yields
+\[
+  |W| r_-(\tilde{\eta})
+  \ge \sum_{w \in W} p_{\mathrm{tr}}(e + w)
+  = \frac{1}{|A|} \sum_{x \in A} \sum_{w \in W} \mathbf{1}_{x + e + w \in A}
+  \ge \frac{1}{|A|} |A_1| \cdot |A_i|
+  = |W| \rho_1 w_i,
+\]
+whence $w_i \le r_-(\tilde{\eta}) / \rho_1 \le r_-(\tilde{\eta}) / r_+(\tilde{\eta}) < \mu_0$.
+
+\emph{Fact (C):} Because $p$ is odd, $2 \in \F_p^\times$. For every good ordered pair $(a, b) \in A^2 \setminus B$ (including diagonal pairs $a = b$), the line $\ell(a, b) \subseteq A$ contains the midpoint $m = 2^{-1}(a + b) \in A$, so $a + b \in 2 \cdot A := \{2 m : m \in A\}$, a set of size $|2 \cdot A| = |A|$. Letting $r_{A+A}(z) := |\{(a, b) \in A^2 : a + b = z\}|$, we have $\sum_{z \in 2 \cdot A} r_{A+A}(z) \ge |A^2 \setminus B| \ge (1 - \eta_0) |A|^2$. By Cauchy--Schwarz over the $|A|$ elements of $2 \cdot A$,
+\[
+  E(A) := \sum_{z \in \F_p^n} r_{A+A}(z)^2 \ge \sum_{z \in 2 \cdot A} r_{A+A}(z)^2 \ge \frac{1}{|A|}\Bigl(\sum_{z \in 2 \cdot A} r_{A+A}(z)\Bigr)^2 \ge (1 - \eta_0)^2 |A|^3.
+\]
+Using the additive-energy identity $E(A) = \sum_{v \in \F_p^n} |A \cap (A - v)|^2 = |A|^2 \sum_{v \in \F_p^n} p_{\mathrm{tr}}(v)^2$, dividing by $|A|^2$, and splitting over $v \in W$ (where $p_{\mathrm{tr}}(v)^2 \le p_{\mathrm{tr}}(v)$) and $v \notin W$ (where $p_{\mathrm{tr}}(v)^2 \le r_-(\tilde{\eta}) p_{\mathrm{tr}}(v)$) alongside $\sum_{v \in \F_p^n} p_{\mathrm{tr}}(v) = |A|$, we get
+\[
+  (1 - \eta_0)^2 |A| \le S_W + r_-(\tilde{\eta})(|A| - S_W) = \bigl(1 - r_-(\tilde{\eta})\bigr) S_W + r_-(\tilde{\eta}) |A|.
+\]
+Since $0 < r_-(\tilde{\eta}) < r_-^{\mathrm{ub}} < 1$ and $r \mapsto \frac{(1 - \eta_0)^2 - r}{1 - r} = 1 - \frac{1 - (1 - \eta_0)^2}{1 - r}$ is decreasing in $r$, rearranging gives $\frac{S_W}{|A|} = \sum_{i=1}^m w_i^2 \ge \sigma_0$. Finally, $S_W = \sum_{v \in W} p_{\mathrm{tr}}(v) \le |W|$ gives $|W|/|A| \ge S_W / |A| \ge \sigma_0$.
+\end{proof}
+
+\begin{lemma}[Exact Finite-$n$ Wrong-Codimension Elimination with Zero $p^{-n}$ Error]
+\label{lem:wrong_codim}
+Let $c := \mathrm{codim}(W)$.
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2em,itemsep=1pt]
+  \item If $c \ge d + 1$, then $\lambda^*_p(n, d, 1, A) \le \dfrac{1}{p \sigma_0} < c_p(\infty, 0)$.
+  \item If $c \le d - 1$, then $\lambda^*_p(n, d, 1, A) < \dfrac{1}{p(p - 1)} + \dfrac{p}{p - 1} r_-^{\mathrm{ub}} < c_p(\infty, 0)$.
+\end{enumerate}
+Hence $\mathrm{codim}(W) = d$.
+\end{lemma}
+
+\begin{proof}
+Let $F \in \Aff_p(n, d)$ be uniformly random, with direction subspace $F_0$.
+
+\emph{Case $c \ge d + 1$:} By Lemma~\ref{lem:facts_abc}(C), $|A| \le |W|/\sigma_0 \le p^{n - d - 1} / \sigma_0$. By Markov's inequality,
+\[
+  \lambda^*_p(n, d, 1, A) = \Prob(|F \cap A| = 1) \le \Prob(|F \cap A| \ge 1) \le \E[|F \cap A|] = \frac{p^d |A|}{p^n} \le \frac{1}{p \sigma_0}.
+\]
+
+\emph{Case $c \le d - 1$:} Writing $V := x_1 + W$ and $A_1 = A \cap V$, we have $\lambda^*_p(n, d, 1, A) \le \Prob(|F \cap A_1| \le 1) \le \Prob(F \cap V = \emptyset) + \Prob(|F \cap A_1| \le 1 \mid F \cap V \neq \emptyset)$.
+First, $F \cap V = \emptyset$ requires $F_0 + W \neq \F_p^n$, i.e., $F_0$ lies in at least one of the $\frac{p^c - 1}{p - 1}$ hyperplanes of $\F_p^n$ containing $W$. Each fixed hyperplane contains a uniform $d$-subspace $F_0$ with probability $\frac{p^{n - d} - 1}{p^n - 1} < p^{-d}$. By the union bound (and $c \le d - 1$),
+\[
+  \Prob(F \cap V = \emptyset) \le \frac{p^c - 1}{p - 1} p^{-d} \le \frac{p^{d - 1} - 1}{(p - 1) p^d} < \frac{1}{p(p - 1)}.
+\]
+Second, whenever $F \cap V \neq \emptyset$, the intersection $K := F \cap V$ is an affine subspace of $V$ of dimension $k = \dim(F_0 \cap W) \ge d + (n - c) - n = d - c \ge 1$. Pick an independent uniformly random affine line $L \subseteq K$. Because the subgroup of $\mathrm{AGL}(\F_p^n)$ stabilizing $V$ acts transitively on all affine lines of $V$ and preserves both the uniform measure on $\Aff_p(n, d)$ and the event $\{F \cap V \neq \emptyset\}$, the conditional distribution of $L$ given $\{F \cap V \neq \emptyset\}$ is \emph{uniform} over all affine lines in $V$. Consequently $\E[|L \setminus A_1| \mid F \cap V \neq \emptyset] = p(1 - \rho_1) < p r_-^{\mathrm{ub}}$. Since $|F \cap A_1| \le 1 \implies |L \cap A_1| \le 1 \implies |L \setminus A_1| \ge p - 1$, Markov's inequality yields
+\[
+  \Prob(|F \cap A_1| \le 1 \mid F \cap V \neq \emptyset) \le \frac{p}{p - 1}(1 - \rho_1) < \frac{p}{p - 1} r_-^{\mathrm{ub}}.
+\]
+Exact rational verification (Euler product lower bounds $c_7(\infty, 0) > \frac{41}{49}$ and $c_5(\infty, 0) > \frac{7603}{10000}$) confirms both bounds are strictly below $c_p(\infty, 0)$ ($0.429 < 0.837$ and $0.299 < 0.837$ for $p = 7$; $0.557 < 0.760$ and $0.361 < 0.760$ for $p = 5$).
+\end{proof}
+
+\begin{lemma}[$3$-Bucket Coset Balance and Pure Rational Root Bracketing]
+\label{lem:3bucket}
+The off-coset fraction $s = 1 - w_1$ satisfies
+\begin{equation}
+\label{eq:3bucket_quad}
+  q_p(s) := \frac{2 p}{p - 1} s^2 - 2 s + \eta_0 \ge 0.
+\end{equation}
+Consequently, $s < s_{\mathrm{lo}}$, where $s_{\mathrm{lo}} = \frac{1}{5}$ for $p = 7$ ($\eta_0 = \frac{3}{10}$) and $s_{\mathrm{lo}} = \frac{19}{100}$ for $p = 5$ ($\eta_0 = \frac{7}{25}$).
+\end{lemma}
+
+\begin{proof}
+Partition the good ordered pairs $(a, b) \in A^2 \setminus B$ into three buckets:
+\begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=2em,itemsep=1pt]
+  \item $a, b \in A_1$: at most $|A_1|^2 = (1 - s)^2 |A|^2$ pairs;
+  \item $a, b \in U$: at most $|U|^2 = s^2 |A|^2$ pairs;
+  \item cross pairs $(a, b) \in (A_1 \times U) \cup (U \times A_1)$: let $\pi : \F_p^n \to \F_p^n / W$ be the quotient map and $o := \pi(x_1)$. Every good cross pair $(a, b)$ lies on a unique full line $\ell(a, b) \subseteq A$, which projects to a quotient affine line $\overline{L} \ni o$ and meets each of the $p - 1$ non-$o$ cosets along $\overline{L}$ in exactly one point of $U$. Ordering the $U$-sizes of those $p - 1$ cosets as $0 \le u_1 \le u_2 \le \cdots \le u_{p-1}$ with sum $U_{\overline{L}} := \sum_{j=1}^{p-1} u_j$, every full line projecting to $\overline{L}$ is uniquely determined by its intersections with the first two cosets, so there are at most $u_1 u_2$ such full lines. Since $u_1 \le u_j$ and $u_2 \le u_j$ for all $j \ge 3$, we have $(p - 1)(u_1 + u_2) \le 2 U_{\overline{L}}$, and AM--GM gives $u_1 u_2 \le \bigl(\frac{u_1 + u_2}{2}\bigr)^2 \le \frac{U_{\overline{L}}^2}{(p - 1)^2}$. Each full line contributes $2(p - 1)$ ordered cross pairs, so the total number of good cross pairs projecting to $\overline{L}$ is at most $\frac{2}{p - 1} U_{\overline{L}}^2$. Because the non-$o$ points of $\F_p^n / W$ are partitioned among the quotient lines through $o$, $\sum_{\overline{L} \ni o} U_{\overline{L}} = |U| = s |A|$, hence the total number of good cross pairs is at most
+  \[
+    \frac{2}{p - 1} \sum_{\overline{L} \ni o} U_{\overline{L}}^2 \le \frac{2}{p - 1} \Bigl(\sum_{\overline{L} \ni o} U_{\overline{L}}\Bigr)^2 = \frac{2}{p - 1} s^2 |A|^2.
+  \]
+\end{enumerate}
+Summing all three buckets gives $(1 - \eta_0) |A|^2 \le |A^2 \setminus B| \le \bigl((1 - s)^2 + \frac{p + 1}{p - 1} s^2\bigr) |A|^2$, which simplifies directly to~\eqref{eq:3bucket_quad}.
+
+To bracket $s$, note first that $\sigma_0 \le \sum_{i=1}^m w_i^2 \le w_1 \sum_{i=1}^m w_i = w_1$, so $s = 1 - w_1 \le 1 - \sigma_0 < 1 - \mu_0 / 2$. Simultaneously, Lemma~\ref{lem:facts_abc}(B)--(C) give $\sigma_0 \le w_1^2 + \mu_0 \sum_{i=2}^m w_i = (1 - s)^2 + \mu_0 s =: g(s)$. Because $g'(s) = -2(1 - s) + \mu_0 < 0$ on $[0, 1 - \mu_0 / 2)$, $g$ is strictly decreasing there. Checking $g(s_{\mathrm{mid}}) < \sigma_0$ at $s_{\mathrm{mid}} = \frac{63}{100}$ ($p = 7$) and $s_{\mathrm{mid}} = \frac{3}{5}$ ($p = 5$) immediately forces $s < s_{\mathrm{mid}}$. Finally, because $q_p$ is convex and satisfies both $q_p(s_{\mathrm{lo}}) < 0$ and $q_p(s_{\mathrm{mid}}) < 0$, we have $q_p(x) < 0$ on $[s_{\mathrm{lo}}, s_{\mathrm{mid}}]$; since $s < s_{\mathrm{mid}}$ and $q_p(s) \ge 0$, we conclude $s < s_{\mathrm{lo}}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spectral_and_stab}(B)]
+By Lemma~\ref{lem:wrong_codim}, $V := x_1 + W$ has $\mathrm{codim}(V) = d$. Because $|V \setminus A| = (1 - \rho_1)|W|$ and $|A \setminus V| = \frac{s}{1 - s}|A_1| = \frac{s}{1 - s}\rho_1 |W|$, and since $s < s_{\mathrm{lo}} < \frac{1}{2}$ makes $\frac{1 - 2s}{1 - s} > 0$ decreasing in $s$,
+\[
+  \Delta_1(A, V)
+  = \frac{|A \triangle V|}{|V|}
+  = (1 - \rho_1) + \frac{s}{1 - s} \rho_1
+  = 1 - \rho_1 \frac{1 - 2 s}{1 - s}
+  < 1 - r_+^{\mathrm{lb}} \frac{1 - 2 s_{\mathrm{lo}}}{1 - s_{\mathrm{lo}}}.
+\]
+Exact rational evaluation (Table~\ref{tab:stab_audit} and Lean~4 theorem \texttt{thm1b\_\allowbreak global\_\allowbreak finite\_\allowbreak n\_\allowbreak stability\_\allowbreak p7\_\allowbreak and\_\allowbreak p5\_\allowbreak verified}) gives $\Delta_1(A, V) < \frac{3413}{8000} \approx 0.4266 < \frac{99}{98} \approx 1.0102 < \frac{3}{2}(2 c_7(\infty, 0) - 1)$ for $p = 7$, and $\Delta_1(A, V) < \frac{3823}{9000} \approx 0.4248 < \frac{7809}{10000} < \frac{3}{2}(2 c_5(\infty, 0) - 1)$ for $p = 5$ (the same holds for $|A \triangle V|/|A| < s_{\mathrm{lo}} + (1 - s_{\mathrm{lo}})\mu_0$). Global finite-$n$ stability~\cite[Theorem~1]{ErikssonSharp2026} therefore forces $\lambda^*_p(n, d, 1, A) = p_1(n, d)$ and $A = V$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Exact rational certification of Theorem~\ref{thm:spectral_and_stab}(B) (zero square roots, zero $p^{-n}$ error; kernel-verified in \texttt{thm1b\_\allowbreak global\_\allowbreak finite\_\allowbreak n\_\allowbreak stability\_\allowbreak p7\_\allowbreak and\_\allowbreak p5\_\allowbreak verified}).}
+\label{tab:stab_audit}
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+$p$ & $C_p$ & $\eta_0$ & $D_p$ & $\sigma_0$ & $w_{\mathrm{hi}} / w_{\mathrm{lo}}$ & $s_{\mathrm{lo}} < s_{\mathrm{mid}}$ & $\Delta_1^{\mathrm{ub}}(V)$ & Basin $\frac{3}{2}(2 c_p^{\mathrm{lb}} - 1)$ \\
+\midrule
+$7$ & $3/5$ & $3/10$ & $529/1000$ & $509/1529$ & $0.429 / 0.299$ & $1/5 < 63/100$ & $3413/8000 \approx 0.427$ & $99/98 \approx 1.010$ \\
+$5$ & $2/3$ & $7/25$ & $503/1000$ & $2699/7515$ & $0.557 / 0.361$ & $19/100 < 3/5$ & $3823/9000 \approx 0.425$ & $7809/10000 = 0.781$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Proof of Theorems~\texorpdfstring{\ref{thm:q7_exact}}{2} and~\texorpdfstring{\ref{thm:universal_breaking}}{3}}
+\label{sec:duals}
+
+We combine Theorem~\ref{thm:spectral_and_stab} ($p \in \{5, 7\}$) and~\cite[Theorem~1]{ErikssonQ8_2026} ($q = 4$) with the PZ-weighted concave quadratic dual and Subcase~2b framework of~\cite{ErikssonQ9_2026,ErikssonQ8_2026}, using the exact non-line drop profiles $\mathrm{drop}_{\mathrm{C50}}(q, k, d_0, m_{\mathrm{lo}}, m_{\mathrm{hi}})$~\cite[Theorem~2]{ErikssonQ8_2026} (which hold uniformly whenever either $d = d_0 = 2$ or $d \ge d_0 \ge 3$). For completeness, we briefly summarize the three density regimes for a random $(d + 1)$-flat $W \in \Aff_q(n, d + 1)$ with $X := |W \cap A|$ and mean $\lambda := \E[X] = q^{d+1}\alpha$:
+\begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=2em,itemsep=1pt]
+  \item \emph{Low density $\lambda \in (0, \lambda_{\min}]$:} The union bound $\lambda^*_q(n, d, 1, A) \le \E[|F \cap A|] = \lambda / q$ forces $\lambda^*_q(n, d, 1, A) \le 1 - \frac{1}{q} - \tau$ whenever $\lambda_{\min} \le q - 1 - q \tau$.
+  \item \emph{Critical window $\lambda \in [\lambda_{\min}, q + t]$:} By Theorem~\ref{thm:spectral_and_stab}(B) (or~\cite[Theorem~1]{ErikssonQ8_2026} for $q = 4$), any counterexample satisfies $\mu_{\mathrm{line}}(A) < (1 - \eta_0)\alpha^2$, which bounds the line-containing probability $P(\lambda) \le (1 - \eta_0) m_2 \lambda^2 / (Q + d_{\mathrm{den}}\lambda)$ (with $Q := q(q - 1)$, $d_{\mathrm{den}} := 1 - q^{-d_0}$, and $m_2 := 1 - q^{-3}$ for $d = d_0 = 2$ or $m_2 := 1$ for $d \ge d_0 \ge 3$). On each contiguous piece $[\lambda_A, \lambda_B] \subseteq [\lambda_{\min}, q + t]$ with $M_{\min} := Q + d_{\mathrm{den}} \lambda_A$, a dual quadruple $(c_0, c_1, c_{2n}, \gamma)$ with $c_{2n} > 0, \gamma \ge 0$ satisfying
+  \begin{itemize}[leftmargin=1.5em,itemsep=0.5pt]
+    \item $c_0 + c_1 k - c_{2n} k(k - 1) \le \mathrm{drop}_{\mathrm{free}}(k)$ for $0 \le k \le K_0$ and global parabola peak $c_0 + \frac{(c_1 + c_{2n})^2}{4 c_{2n}} \le \mathrm{drop}_{\mathrm{JP}}(q, K_0 + 1)$ (covering all $k > K_0$ to $+\infty$ by strict monotonicity of $\mathrm{drop}_{\mathrm{JP}}$);
+    \item $c_0 + c_1 (q + u) - c_{2n} (q + u)(q + u - 1) - \gamma\bigl(1 - u / M_{\min}\bigr)^2 \le \mathrm{drop}_{\mathrm{has}}(q + u)$ for $1 \le u \le q$;
+    \item $c_0 + c_1 q - c_{2n} q(q - 1) - \gamma \le -\mathrm{exc}_{q, d_0} := -\frac{q - 1}{q(q^{d_0 + 1} - 1)}$ at $k = q$;
+  \end{itemize}
+  yields the strictly concave lower bound $L(\lambda) := c_0 + c_1 \lambda - c_{2n} m_2 \lambda^2 - \gamma \frac{(1 - \eta_0) m_2 \lambda^2}{Q + d_{\mathrm{den}}\lambda}$ on $1 - \frac{1}{q} - \lambda^*_q(n, d, 1, A)$. Checking $L(\lambda_A) > \tau$ and $L(\lambda_B) > \tau$ certifies the entire interval $[\lambda_A, \lambda_B]$.
+  \item \emph{High density $\lambda \ge q + t$ (Subcase~2b):} Set $a_q^{\mathrm{full}} := \min_{1 \le u \le q} \min(\mathrm{drop}_{\mathrm{free}}(q + u), \mathrm{drop}_{\mathrm{has}}(q + u)) / u$, scale $a_q := \frac{s_N}{s_D} a_q^{\mathrm{full}}$ ($0 < s_N \le s_D$), and let $u_{\mathrm{cut}} := \lfloor \mathrm{drop}_{\mathrm{JP}}(q, 2q) / a_q \rfloor \ge q$ and $b_{\mathrm{cut}} := \mathrm{drop}_{\mathrm{JP}}(q, q + u_{\mathrm{cut}})$. Then every $k \ge q$ has drop $\ge \min(a_q(k - q), b_{\mathrm{cut}}) - \mathrm{exc}_{q, d_0} \mathbf{1}_{k = q}$; optimizing the linear-plateau tangent at $\lambda \ge q + t$ under the interior condition $a_q(t^2 + q + t) < 2 b_{\mathrm{cut}} t$ yields the uniform lower bound
+  \[
+    1 - \frac{1}{q} - \lambda^*_q(n, d, 1, A) \ge F_{2b} - \mathrm{exc}_{q, d_0} := a_q t - \frac{a_q^2(t^2 + q + t)}{4 b_{\mathrm{cut}}} - \mathrm{exc}_{q, d_0} > \tau.
+  \]
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Exact rational PZ-weighted concave quadratic dual certificates verified directly in the Lean~4 kernel (\texttt{0} hardcoded drop tables, all low-density and slope guards enforced). Note that $q = 7$ ($d = 2$ and all $d \ge 3$) and $q = 5$ ($d = 2$ and all $d \ge 3$) require only a \emph{single} dual piece!}
+\label{tab:dual_certs}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+Regime & $\eta_0$ & $\tau$ & $t$, $s$ & $[\lambda_A, \lambda_B]$ & $c_0$ & $c_1$ & $c_{2n}$ & $\gamma$ & Dual$/\tau$ & $2b/\tau$ \\
+\midrule
+$q=7, d=2$ \textbf{EXACT} & $\frac{3}{10}$ & $\frac{6}{343}$ & $\frac{23}{20}, \frac{9}{10}$ & $[\frac{288}{49}, \frac{163}{20}]$ & $-\frac{377}{10000}$ & $\frac{89}{5000}$ & $\frac{19}{200000}$ & $\frac{883}{10000}$ & $1.090\times$ & $1.286\times$ \\
+$q=7, d\ge 3$ \textbf{EXACT} & $\frac{3}{10}$ & $\frac{1}{49}$ & $\frac{11}{10}, 1$ & $[\frac{41}{7}, \frac{81}{10}]$ & $-\frac{299}{10000}$ & $\frac{83}{5000}$ & $\frac{17}{200000}$ & $\frac{52}{625}$ & $1.110\times$ & $1.159\times$ \\
+\midrule
+$q=5, d=2$ ($\frac{7}{20 q^2}$) & $\frac{7}{25}$ & $\frac{7}{500}$ & $1, \frac{3}{4}$ & $[\frac{393}{100}, 6]$ & $-\frac{183}{5000}$ & $\frac{119}{5000}$ & $\frac{179}{1000000}$ & $\frac{427}{5000}$ & $1.040\times$ & $1.212\times$ \\
+$q=5, d\ge 3$ ($\frac{5}{12 q^2}$) & $\frac{7}{25}$ & $\frac{1}{60}$ & $\frac{9}{10}, 1$ & $[\frac{47}{12}, \frac{59}{10}]$ & $-\frac{16}{625}$ & $\frac{403}{20000}$ & $\frac{269}{2000000}$ & $\frac{59}{800}$ & $1.026\times$ & $1.168\times$ \\
+\midrule
+$q=4, d=2$ ($\frac{1}{9 q^2}$) P1 & $\frac{202}{1000}$ & $\frac{1}{144}$ & $\frac{19}{20}, \frac{3}{5}$ & $[\frac{107}{36}, \frac{43}{10}]$ & $-\frac{147}{5000}$ & $\frac{37}{1000}$ & $\frac{473}{1000000}$ & $\frac{1249}{10000}$ & $1.142\times$ & $1.401\times$ \\
+$q=4, d=2$ ($\frac{1}{9 q^2}$) P2 & $\frac{202}{1000}$ & $\frac{1}{144}$ & $\frac{19}{20}, \frac{3}{5}$ & $[\frac{43}{10}, \frac{99}{20}]$ & $-\frac{421}{5000}$ & $\frac{57}{1250}$ & $\frac{69}{100000}$ & $\frac{1019}{10000}$ & $1.008\times$ & $1.401\times$ \\
+$q=4, d\ge 3$ ($\frac{2}{11 q^2}$) P1 & $\frac{193}{1000}$ & $\frac{1}{88}$ & $\frac{4}{5}, \frac{4}{5}$ & $[\frac{65}{22}, \frac{21}{5}]$ & $\frac{463}{2500}$ & $0$ & $\frac{1}{1000000}$ & $\frac{941}{5000}$ & $1.239\times$ & $1.224\times$ \\
+$q=4, d\ge 3$ ($\frac{2}{11 q^2}$) P2 & $\frac{193}{1000}$ & $\frac{1}{88}$ & $\frac{4}{5}, \frac{4}{5}$ & $[\frac{21}{5}, \frac{24}{5}]$ & $-\frac{153}{2500}$ & $\frac{3}{80}$ & $\frac{537}{1000000}$ & $\frac{427}{5000}$ & $1.028\times$ & $1.224\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorems~\ref{thm:q7_exact} and~\ref{thm:universal_breaking}]
+Table~\ref{tab:dual_certs} lists the exact rational certificates for all six regimes (with $K_0 = 320, 260, 220$ for $q = 7, 5, 4$ respectively).
+For Theorem~\ref{thm:q7_exact}, at $q = 7$ ($d = 2$: $\tau = \frac{6}{343} = \frac{6}{7} - c_7(2, 0)$; $d \ge 3$: $\tau = \frac{1}{49} > \frac{6}{7} - c_7(\infty, 0) > \frac{6}{7} - c_7(d, 0)$), the single-piece duals rule out all sets with $\mu_{\mathrm{line}}(A) < \frac{7}{10}\alpha^2$, while Theorem~\ref{thm:spectral_and_stab}(B) forces $\lambda^*_7(n, d, 1, A) = p_1(n, d)$ whenever $\mu_{\mathrm{line}}(A) \ge \frac{7}{10}\alpha^2$. Taking $n \to \infty$ gives $\lambda^*_7(d, 1) = c_7(d, 0)$ for all $d \ge 2$. Combined with~\cite{ErikssonQ8_2026} ($q \ge 8$), $45$ of the $48$ prime powers in $[3, 151]$ are settled ($48 = 44 + 1 + 3$), leaving only $\{3, 4, 5\}$ open.
+
+For Theorem~\ref{thm:universal_breaking}, the certificates for $(5, 2)$, $(5, d \ge 3)$, $(4, 2)$, and $(4, d \ge 3)$ establish all four stated bounds directly. For $q = 3$, the published bound $\lambda^*_3(d, 1) \le \frac{809}{1250} = 0.6472$~\cite{ErikssonCoprime2026} satisfies $\frac{809}{1250} < \frac{35}{54} = \frac{2}{3} - \frac{1}{6 \cdot 3^2} < \frac{53}{81} = \frac{2}{3} - \frac{1}{9 \cdot 3^2}$. Since $\frac{1}{9} < \frac{2}{11}$, $\frac{1}{6} < \frac{2}{11} < \frac{7}{20} < \frac{5}{12} < \frac{6}{7}$, and all $q \ge 7$ are exact, $\lambda^*_q(d, 1) \le 1 - \frac{1}{q} - \frac{1}{9 q^2}$ holds for \emph{all} $q \ge 3, d \ge 2$ and $\lambda^*_q(d, 1) \le 1 - \frac{1}{q} - \frac{1}{6 q^2}$ holds for \emph{all} $q \ge 3, d \ge 3$, with zero exceptions.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exact_q7.pdf}
+\caption{(a)~Progression of certified global stability threshold $\eta_0$, breaking past both the $\frac{2}{9}$ dilation-closure barrier and the $\frac{1}{4}$ generic spectral wall to $\frac{7}{25}$ ($p = 5$) and $\frac{3}{10}$ ($p = 7$). (b)~Frontier leap on $\{4, 5, 7\}$: $q = 7$ crosses $1.00\times$ into exactness ($1.09\times$ / $1.11\times$) while $q = 5$ surges by $+40\%$ ($d = 2$) and $+39\%$ ($d \ge 3$). (c)~Collapse of unsettled prime powers in $[3, 151]$ from $48$ down to $3$ ($\{3, 4, 5\}$), alongside the upgraded zero-exception universal $\Theta(q^{-2})$ hierarchy.}
+\label{fig:exact_q7}
+\end{figure}
+
+% ============================================================================
+\section{Formal Verification in Lean~4.31.0 and Dual Reproducibility}
+\label{sec:verification}
+
+Every algebraic identity, exhaustive $2$D column-profile check ($252$ profiles on $\F_5^2$ and $3{,}432$ profiles on $\F_7^2$), rational stability check, non-line drop calculation, and PZ-weighted dual certificate in this paper is formally verified in a zero-dependency constructive Lean~4.31.0 package (\texttt{FiniteField\allowbreak AffineStatsQ7}, $0$ Mathlib dependencies, $0$ \texttt{sorry}, $0$ warnings, $0$ \texttt{Classical.\allowbreak choice}, $0$ \texttt{Lean.\allowbreak ofReduceBool}, $0$ hardcoded drop tables) and cross-checked by two independent AST-audited zero-float stdlib Python scripts (\texttt{verify\_\allowbreak zero\_\allowbreak float.py} and \texttt{verify\_\allowbreak independent.py}). All artifacts are publicly archived under the MIT license with automated Ubuntu CI at \url{https://github.com/lluiseriksson/affine-subspace-exact-q7}. Table~\ref{tab:lean_audit} lists all $20$ theorems audited via \texttt{\#print axioms} in \texttt{AuditAxioms.lean} ($9$ zero-axiom theorems and $11$ theorems depending solely on \texttt{[propext, Quot.sound]}).
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{All $20$ formally verified theorems in \texttt{FiniteFieldAffineStatsQ7} (Lean~4.31.0, $0$ \texttt{sorry}, $0$ \texttt{Classical.choice}, $0$ hardcoded tables).}
+\label{tab:lean_audit}
+\begin{tabular}{@{}r>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{8.0cm}@{}}
+\toprule
+\# & Theorem Identifier & Scope \& Kernel Role \\
+\midrule
+1--4 & \texttt{BExpr.norm\_eval}, \texttt{bexpr\_nonneg\_of\_norm}, \texttt{norm\_evalR}, \texttt{bexpr\_nonneg\_of\_normR} & Verified bivariate reflection over $\Z$ and any \texttt{OrderedCommRing R} \\
+5 & \texttt{thm1a\_1d\_vline\_bad\_pair\_ge\_gh} & Exact $1$D vertical $v$-line bound $2 g h \le (g + h)(g + h - 1)$ \\
+6 & \texttt{thm1a\_2d\_cross\_cs\_identity\_\allowbreak and\_multilinearity} & $2$D CS identity \& multilinearity vertex lemma over \texttt{OrderedCommRing R} \\
+7 & \texttt{thm1a\_p5\_exhaustive\_252\_profiles\_verified} & Exhaustive kernel proof over all $252$ profiles of $\F_5^2$ ($C_5 = 2/3$) \\
+8 & \texttt{thm1a\_p7\_exhaustive\_3432\_profiles\_verified} & Exhaustive kernel proof over all $3{,}432$ profiles of $\F_7^2$ ($C_7 = 3/5$) \\
+9 & \texttt{thm1b\_additive\_energy\_and\_3bucket\_identities} & Additive-energy, $3$-bucket ($p = 5, 7$), and AM--GM ring identities \\
+10 & \texttt{thm1b\_3bucket\_ordered\_sum\_bound} & Ordered sum bound $(p - 1)(u_1 + u_2) \le 2\sum u_j$ for $p = 5, 7$ \\
+11 & \texttt{thm1b\_global\_finite\_n\_stability\_\allowbreak p7\_and\_p5\_verified} & Global finite-$n$ stability at $p = 7$ ($\eta_0 = \frac{3}{10}$) \& $p = 5$ ($\eta_0 = \frac{7}{25}$) \\
+12--16 & \texttt{thm2\_pz\_line\_measure\_quadratic\_identity} -- \texttt{thm2\_drop\_jp\_strictly\_increasing} & PZ quadratic, zero-error $L_{\mathrm{full}}$, peak, concavity, $\mathrm{drop}_{\mathrm{JP}}$ monotonicity \\
+17 & \texttt{thm2\_q7\_exact\_all\_d\_ge\_2\_verified} & Kernel-computed \texttt{checkFullCert} exact $\lambda^*_7(d, 1) = c_7(d, 0)$ ($\forall d \ge 2$) \\
+18 & \texttt{thm2\_48\_prime\_power\_partition\_only\_3\_open} & Exact $48 = 44 + 1 + 3$ partition on $[3, 151]$ (only $\{3, 4, 5\}$ open) \\
+19 & \texttt{thm3\_q5\_surge\_seven\_twentieths\_\allowbreak and\_five\_twelfths\_verified} & Kernel-computed $q = 5$: $\frac{7}{20 q^2}$ ($d = 2$) and $\frac{5}{12 q^2}$ ($d \ge 3$) \\
+20 & \texttt{thm3\_q4\_q3\_zero\_exception\_\allowbreak ninth\_and\_sixth\_verified} & Kernel-computed $q = 4$ ($\frac{1}{9 q^2}, \frac{2}{11 q^2}$) \& universal $\frac{1}{9 q^2}$ / $\frac{1}{6 q^2}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\raggedright
+\begin{thebibliography}{13}
+\small
+\bibitem{BoseBurton1966}
+R.~C. Bose and R.~C. Burton,
+\emph{A characterization of flat spaces in a finite geometry and the uniqueness of the Hamming and the MacDonald codes},
+J.~Combin.\ Theory \textbf{1} (1966), 96--104.
+
+\bibitem{BrouwerSchrijver1978}
+A.~E.~Brouwer and A.~Schrijver,
+\emph{The blocking number of an affine space},
+J.~Combin.\ Theory Ser.~A \textbf{24} (1978), 251--253.
+
+\bibitem{ErikssonCoprime2026}
+L.~Eriksson,
+\emph{The Coprime Affine-Subspace $1$-Hitting Barrier in $\F_q^n$, Sharp Ternary Asymptotics $\lambda^*_3(d, 1) \le 809/1250$, and Exact Uniqueness in $\F_q^2$},
+AIRR.SCIENCE \texttt{ARR-2026-681SBF3WQX9MTSW6} (2026).
+
+\bibitem{ErikssonExact2026}
+L.~Eriksson,
+\emph{Exact Determination of the Affine-Subspace $1$-Hitting Threshold $\lambda^*_q(d, 1) = \prod_{i=1}^d (1 - q^{-i})$ for Large Finite Fields and Universal $\Theta(q^{-2})$ Breaking of the Bose--Burton Ceiling},
+AIRR.SCIENCE \texttt{ARR-2026-12NAJK3WHW9HJVBS} (2026).
+
+\bibitem{ErikssonSharp2026}
+L.~Eriksson,
+\emph{Sharp Quantitative $L^1$ Stability of the Affine-Subspace $1$-Hitting Problem, $65\times$ Reduction of the Exact Threshold $q_0$, and Unconditional $\Theta(q^{-2})$ Breaking of the Bose--Burton Ceiling Across All Prime Powers $q \ge 3$},
+AIRR.SCIENCE \texttt{ARR-2026-77AHEGFZCG81ZB5M} (2026).
+
+\bibitem{ErikssonClosure2026}
+L.~Eriksson,
+\emph{Elementary Affine-Line Closure Rigidity in $\F_q^n$, Exact Determination $\lambda^*_q(d, 1) = c_q(d, 0)$ Down to $q \ge 157$, $O(1)$-Constant Universal $\Theta(q^{-2})$ Breaking, and Conic Freiman--Kneser Structure},
+AIRR.SCIENCE \texttt{ARR-2026-6XG0C8JXNX9C18EY} (2026).
+
+\bibitem{ErikssonConic2026}
+L.~Eriksson,
+\emph{$\Omega(q)$ Conic Doubling in $\F_q^3$, Symmetric Ternary Affine-Line Closure Rigidity, Non-Square Hyperplane-Cliff Amplification, and Exact Determination $\lambda^*_q(d, 1) = c_q(d, 0)$ Across $20$ New Prime Powers Down to $q = 37$},
+AIRR.SCIENCE \texttt{ARR-2026-27NJFP2FZX8MTAGP} (2026).
+
+\bibitem{ErikssonFactor1_2026}
+L.~Eriksson,
+\emph{Sharp Factor-$1$ Affine-Line Spectral Gaps Across All Prime Powers $q \ge 3$, $\frac{3}{16}$-Closure Rigidity, Exact Determination $\lambda^*_q(d, 1) = c_q(d, 0)$ Across $15$ New Prime Powers Down to $q = 17$ (Including Baer Squares $64, 81, 121$), and Sharpened Universal $O(1)$-Constant $\Theta(q^{-2})$ Breaking},
+AIRR.SCIENCE \texttt{ARR-2026-1NTM6KM2NK81S8VE} (2026).
+
+\bibitem{ErikssonQ13_2026}
+L.~Eriksson,
+\emph{Anchor Hamming-Metric Closure Rigidity up to $3\sqrt{3} - 5$, Planar--Nonplanar Jamison--Brouwer--Schrijver and Max-$2$-Plane Non-Line Cliffs, Exact Determination $\lambda^*_q(d, 1) = c_q(d, 0)$ for All Prime Powers $q \ge 13$ (Leaving Only $7$ Open), and Universal $\Theta(q^{-2})$ Breaking Across All $q \ge 3$ ($d \ge 3$) and $q \ge 5$ ($d \ge 2$)},
+AIRR.SCIENCE \texttt{ARR-2026-60ET47YATR841AN6} (2026).
+
+\bibitem{ErikssonQ9_2026}
+L.~Eriksson,
+\emph{Translation Midpoint Spectral Gaps, Companion-Subgroup $\frac{2}{9}$-Closure Rigidity Across All Odd Prime Powers, Planar-Slice and Integrality Non-Line Cliffs, Exact Determination $\lambda^*_q(d, 1) = c_q(d, 0)$ for All Prime Powers $q \ge 9$ (Settling the Last Baer Square and Leaving Only $5$ Open), and Zero-Exception Universal $\Theta(q^{-2})$ Breaking Across All $q \ge 3, d \ge 2$},
+AIRR.SCIENCE \texttt{ARR-2026-6D008BRN068VKAK4} (2026).
+
+\bibitem{ErikssonQ8_2026}
+L.~Eriksson,
+\emph{Cyclic Dilation-Chain $\frac{2}{9}$-Closure Rigidity Across All Prime Powers $q \ge 3$, Integer $d$-Flat Moment and Projected Jamison--Brouwer--Schrijver Cliffs, Exact Determination $\lambda^*_q(d, 1) = c_q(d, 0)$ for All Prime Powers $q \ge 8$ (Settling Every Power of $2 \ge 8$ and Leaving Only $4$ Open), and Sharpened Zero-Exception Universal $\Theta(q^{-2})$ Breaking Across All $q \ge 3, d \ge 2$},
+AIRR.SCIENCE \texttt{ARR-2026-24QCX4CTBC8YFR2Z} (2026).
+
+\bibitem{Jamison1977}
+R.~E.~Jamison,
+\emph{Covering finite fields with cosets of subspaces},
+J.~Combin.\ Theory Ser.~A \textbf{22} (1977), 253--266.
+
+\bibitem{PaleyZygmund1932}
+R.~E.~A.~C.~Paley and A.~Zygmund,
+\emph{A note on analytic functions in the unit circle},
+Proc.\ Cambridge Philos.\ Soc.\ \textbf{28} (1932), 266--272.
+\end{thebibliography}
+}
+
+\end{document}

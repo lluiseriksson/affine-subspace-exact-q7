@@ -1,0 +1,6 @@
+name = "FiniteFieldAffineStatsQ7"
+version = "1.0.0"
+defaultTargets = ["FiniteFieldAffineStatsQ7"]
+
+[[lean_lib]]
+name = "FiniteFieldAffineStatsQ7"
